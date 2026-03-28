@@ -1,0 +1,5 @@
+.env
+.claude.json
+logs/
+gybot-repos/
+node_modules/

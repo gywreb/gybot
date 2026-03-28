@@ -1,0 +1,41 @@
+{
+  "projects": {
+    "/opt/gybot": {
+      "allowedTools": [
+        "mcp__atlassian__*",
+        "mcp__github__*",
+        "mcp__slack__*",
+        "Bash(*)",
+        "Read(*)",
+        "Write(*)",
+        "Edit(*)"
+      ],
+      "mcpServers": {
+        "atlassian": {
+          "command": "uvx",
+          "args": ["mcp-atlassian"],
+          "env": {
+            "JIRA_URL": "https://yourcompany.atlassian.net",
+            "JIRA_USERNAME": "your@email.com",
+            "JIRA_API_TOKEN": "your-jira-api-token"
+          }
+        },
+        "github": {
+          "command": "uvx",
+          "args": ["mcp-github-server"],
+          "env": {
+            "GITHUB_TOKEN": "your-github-pat"
+          }
+        },
+        "slack": {
+          "command": "uvx",
+          "args": ["slack-mcp-server"],
+          "env": {
+            "SLACK_BOT_TOKEN": "xoxb-your-bot-token",
+            "SLACK_TEAM_ID": "your-slack-team-id"
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,30 @@
+services:
+  gybot:
+    build: .
+    container_name: gybot
+    restart: unless-stopped
+    ports:
+      - "3000:3000"
+    env_file:
+      - .env
+    volumes:
+      - ./logs:/opt/gybot/logs
+      - ./gybot-repos:/opt/gybot/gybot-repos
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:3000/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+
+  # Path B (Mac) only — remove if using Nginx on Linux
+  ngrok:
+    image: ngrok/ngrok:latest
+    container_name: gybot-ngrok
+    restart: unless-stopped
+    command: http gybot:3000
+    environment:
+      - NGROK_AUTHTOKEN=${NGROK_AUTHTOKEN}
+    ports:
+      - "4040:4040"
+    depends_on:
+      - gybot
