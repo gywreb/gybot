@@ -4,6 +4,9 @@ An autonomous dev agent that lives in Slack. Mention it with a task, and it will
 
 Built on [Claude Code](https://docs.anthropic.com/en/docs/claude-code) with MCP integrations for JIRA, GitHub, and Slack.
 
+![Example 1](assets/ex1.png)
+![Example 2](assets/ex2.png)
+
 ## How It Works
 
 ```
@@ -75,26 +78,27 @@ npm run dev
 
 ### Environment Variables
 
-| Variable | Description |
-|---|---|
-| `SLACK_BOT_TOKEN` | Slack Bot User OAuth Token (`xoxb-...`) |
-| `SLACK_SIGNING_SECRET` | Slack app signing secret |
-| `TRIGGER_REACTION` | Emoji that triggers the bot (default: `white_check_mark`) |
-| `GITHUB_TOKEN` | GitHub personal access token |
-| `GITHUB_OWNER` | GitHub org or username |
-| `GITHUB_REPO` | Target repository name |
-| `GITHUB_WEBHOOK_SECRET` | Secret for verifying GitHub webhook payloads |
-| `GITHUB_BASE_BRANCH` | Base branch for PRs (default: `main`) |
-| `JIRA_BASE_URL` | JIRA instance URL |
-| `JIRA_EMAIL` | JIRA account email |
-| `JIRA_API_TOKEN` | JIRA API token |
-| `JIRA_PROJECT_KEY` | JIRA project key (e.g., `ENG`) |
-| `PORT` | Server port (default: `3000`) |
-| `REPO_CLONE_DIR` | Directory for cloning repos (default: `/opt/gybot/gybot-repos`) |
+| Variable                | Description                                                     |
+| ----------------------- | --------------------------------------------------------------- |
+| `SLACK_BOT_TOKEN`       | Slack Bot User OAuth Token (`xoxb-...`)                         |
+| `SLACK_SIGNING_SECRET`  | Slack app signing secret                                        |
+| `TRIGGER_REACTION`      | Emoji that triggers the bot (default: `white_check_mark`)       |
+| `GITHUB_TOKEN`          | GitHub personal access token                                    |
+| `GITHUB_OWNER`          | GitHub org or username                                          |
+| `GITHUB_REPO`           | Target repository name                                          |
+| `GITHUB_WEBHOOK_SECRET` | Secret for verifying GitHub webhook payloads                    |
+| `GITHUB_BASE_BRANCH`    | Base branch for PRs (default: `main`)                           |
+| `JIRA_BASE_URL`         | JIRA instance URL                                               |
+| `JIRA_EMAIL`            | JIRA account email                                              |
+| `JIRA_API_TOKEN`        | JIRA API token                                                  |
+| `JIRA_PROJECT_KEY`      | JIRA project key (e.g., `ENG`)                                  |
+| `PORT`                  | Server port (default: `3000`)                                   |
+| `REPO_CLONE_DIR`        | Directory for cloning repos (default: `/opt/gybot/gybot-repos`) |
 
 ### Slack App Setup
 
 Your Slack app needs:
+
 - **Bot Token Scopes**: `app_mentions:read`, `chat:write`, `channels:history`, `reactions:read`
 - **Event Subscriptions**: `app_mention`, `reaction_added`
 - **Request URL**: `https://your-domain.com/slack/events`
@@ -102,6 +106,7 @@ Your Slack app needs:
 ### GitHub Webhook Setup
 
 Create a webhook on your repo pointing to `https://your-domain.com/github/webhook` with:
+
 - **Content type**: `application/json`
 - **Secret**: Same as `GITHUB_WEBHOOK_SECRET`
 - **Events**: Pull request review comments
@@ -126,11 +131,11 @@ For production, remove the ngrok service from `docker-compose.yml` and point you
 
 ## Endpoints
 
-| Endpoint | Description |
-|---|---|
-| `GET /health` | Health check |
-| `POST /slack/events` | Slack event subscription |
-| `POST /github/webhook` | GitHub webhook receiver |
+| Endpoint               | Description              |
+| ---------------------- | ------------------------ |
+| `GET /health`          | Health check             |
+| `POST /slack/events`   | Slack event subscription |
+| `POST /github/webhook` | GitHub webhook receiver  |
 
 ## Project Structure
 
